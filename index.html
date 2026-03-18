@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ham Radio Logbook Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M12 12v9"/>
+                    <path d="m8 17 4 4 4-4"/>
+                </svg>
+                <h1>Amateur Radio Logbook</h1>
+            </div>
+            <div class="clock-display">
+                <div class="clock-item">
+                    <span class="clock-label">LOCAL</span>
+                    <span id="localClock" class="clock-time">00:00:00</span>
+                </div>
+                <div class="clock-item">
+                    <span class="clock-label">UTC</span>
+                    <span id="utcClock" class="clock-time">00:00:00</span>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="exportCsvBtn" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Export CSV
+                </button>
+                <button id="settingsBtn" class="btn btn-icon-round" title="Cloud Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.72V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.72V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+                <div id="syncIndicator" class="sync-status inactive" title="Cloud Sync Off"></div>
+            </div>
+        </header>
+
+        <main>
+            <section class="glass-panel form-section">
+                <h2>New Contact Entry</h2>
+                <form id="logForm">
+                    <div class="form-grid">
+                        <div class="form-group row-span">
+                            <label for="callsign">Callsign</label>
+                            <input type="text" id="callsign" placeholder="e.g. 4S7AB" required style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="band">Band</label>
+                            <select id="band" required>
+                                <option value="160m">160m</option>
+                                <option value="80m">80m</option>
+                                <option value="40m">40m</option>
+                                <option value="20m" selected>20m</option>
+                                <option value="15m">15m</option>
+                                <option value="10m">10m</option>
+                                <option value="6m">6m</option>
+                                <option value="2m">2m</option>
+                                <option value="70cm">70cm</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="frequency">Frequency (MHz)</label>
+                            <input type="number" step="0.001" id="frequency" placeholder="14.200">
+                        </div>
+                        <div class="form-group">
+                            <label for="mode">Mode</label>
+                            <select id="mode" required>
+                                <option value="SSB" selected>SSB</option>
+                                <option value="CW">CW</option>
+                                <option value="FT8">FT8</option>
+                                <option value="FM">FM</option>
+                                <option value="AM">AM</option>
+                                <option value="DIGI">Digital</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rstSent">RST Sent</label>
+                            <input type="number" id="rstSent" placeholder="59" value="59">
+                        </div>
+                        <div class="form-group">
+                            <label for="rstRcvd">RST Received</label>
+                            <input type="number" id="rstRcvd" placeholder="59" value="59">
+                        </div>
+                        <div class="form-group">
+                            <label for="name">Operator Name</label>
+                            <input type="text" id="name" placeholder="Name of operator">
+                        </div>
+                        <div class="form-group">
+                            <label for="grid">Grid Square</label>
+                            <input type="text" id="grid" placeholder="e.g. MJ96" style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="remarks">Remarks / Comments</label>
+                            <input type="text" id="remarks" placeholder="Equipment, weather, conditions...">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Contact</button>
+                        <button type="reset" class="btn btn-outline" id="resetBtn">Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="glass-panel logs-section">
+                <div class="section-header">
+                    <h2>Logbook Entries</h2>
+                    <div class="stats">
+                        <span id="totalContacts">0 Contacts</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="logTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Callsign</th>
+                                <th>Freq/Band</th>
+                                <th>Mode</th>
+                                <th>Sent</th>
+                                <th>Rcvd</th>
+                                <th>Name</th>
+                                <th>Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                            <!-- Rows will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3>Firebase Cloud Settings</h3>
+            <p>Paste your Firebase Realtime Database configuration here to enable cloud sync.</p>
+            <div class="form-group full-width">
+                <label for="firebaseConfig">Firebase Config JSON</label>
+                <textarea id="firebaseConfigInput" placeholder='{"apiKey": "...", "databaseURL": "...", ...}' rows="8"></textarea>
+            </div>
+            <div class="form-actions">
+                <button id="saveSettingsBtn" class="btn btn-primary">Save & Connect</button>
+                <button id="closeModalBtn" class="btn btn-outline">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
